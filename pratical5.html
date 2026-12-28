@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html ng-app="employeeApp">
+<head>
+    <title>Employee Registration Form</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    
+</head>
+
+<body ng-controller="employeeController">
+
+<div class="container">
+
+    <h2>New Employee Registration</h2>
+
+    <form name="empForm"
+          ng-submit="registerEmployee()"
+          novalidate>
+
+        <!-- Employee Name -->
+        <label>Employee Name</label>
+        <input type="text"
+               name="empname"
+               ng-model="employee.name"
+               required
+               ng-minlength="3"
+               placeholder="Enter employee name">
+
+        <span class="error"
+              ng-show="empForm.empname.$touched &&
+              empForm.empname.$error.required">
+            Employee name is required.
+        </span>
+
+        <span class="error"
+              ng-show="empForm.empname.$error.minlength">
+            Name must contain at least 3 characters.
+        </span>
+
+
+        <!-- Email -->
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               ng-model="employee.email"
+               required
+               placeholder="Enter email">
+
+        <span class="error"
+              ng-show="empForm.email.$touched &&
+              empForm.email.$error.required">
+            Email is required.
+        </span>
+
+        <span class="error"
+              ng-show="empForm.email.$touched &&
+              empForm.email.$error.email">
+            Enter a valid email address.
+        </span>
+
+
+        <!-- Password -->
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               ng-model="employee.password"
+               required
+               ng-minlength="6"
+               placeholder="Enter password">
+
+        <span class="error"
+              ng-show="empForm.password.$touched &&
+              empForm.password.$error.required">
+            Password is required.
+        </span>
+
+        <span class="error"
+              ng-show="empForm.password.$error.minlength">
+            Password must be at least 6 characters.
+        </span>
+
+
+        <!-- Mobile Number -->
+        <label>Mobile Number</label>
+        <input type="text"
+               name="mobile"
+               ng-model="employee.mobile"
+               ng-pattern="/^[0-9]{10}$/"
+               required
+               placeholder="Enter 10 digit mobile number">
+
+        <span class="error"
+              ng-show="empForm.mobile.$touched &&
+              empForm.mobile.$error.required">
+            Mobile number is required.
+        </span>
+
+        <span class="error"
+              ng-show="empForm.mobile.$touched &&
+              empForm.mobile.$error.pattern">
+            Enter a valid 10 digit mobile number.
+        </span>
+
+
+        <!-- Date of Birth -->
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               ng-model="employee.dob"
+               required>
+
+        <span class="error"
+              ng-show="empForm.dob.$touched &&
+              empForm.dob.$error.required">
+            Date of birth is required.
+        </span>
+
+
+        <!-- Gender -->
+        <label>Gender</label>
+
+        <input type="radio"
+               name="gender"
+               ng-model="employee.gender"
+               value="Male"
+               required> Male
+
+        <input type="radio"
+               name="gender"
+               ng-model="employee.gender"
+               value="Female"
+               required> Female
+
+        <input type="radio"
+               name="gender"
+               ng-model="employee.gender"
+               value="Other"
+               required> Other
+
+        <span class="error"
+              ng-show="empForm.gender.$touched &&
+              empForm.gender.$error.required">
+            Please select gender.
+        </span>
+
+
+        <!-- Department -->
+        <label>Department</label>
+
+        <select name="department"
+                ng-model="employee.department"
+                required>
+
+            <option value="">Select Department</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+
+        </select>
+
+        <span class="error"
+              ng-show="empForm.department.$touched &&
+              empForm.department.$error.required">
+            Please select department.
+        </span>
+
+
+        <!-- Skills -->
+        <label>Skills</label>
+
+        <input type="checkbox"
+               ng-model="employee.skills.html"> HTML
+
+        <input type="checkbox"
+               ng-model="employee.skills.css"> CSS
+
+        <input type="checkbox"
+               ng-model="employee.skills.javascript"> JavaScript
+
+        <input type="checkbox"
+               ng-model="employee.skills.angular"> AngularJS
+
+
+        <!-- Address -->
+        <label>Address</label>
+
+        <textarea name="address"
+                  ng-model="employee.address"
+                  required
+                  rows="3"
+                  placeholder="Enter address">
+        </textarea>
+
+        <span class="error"
+              ng-show="empForm.address.$touched &&
+              empForm.address.$error.required">
+            Address is required.
+        </span>
+
+
+        <!-- Submit -->
+        <button type="submit"
+                ng-disabled="empForm.$invalid">
+            Register Employee
+        </button>
+
+    </form>
+
+    <h3 class="success" ng-show="submitted">
+        Employee Registered Successfully!
+    </h3>
+
+    <!-- Display Employee Details -->
+    <div ng-show="submitted">
+        <h3>Employee Details</h3>
+
+        <p><b>Name:</b> {{employee.name}}</p>
+        <p><b>Email:</b> {{employee.email}}</p>
+        <p><b>Mobile:</b> {{employee.mobile}}</p>
+        <p><b>Gender:</b> {{employee.gender}}</p>
+        <p><b>Department:</b> {{employee.department}}</p>
+        <p><b>Address:</b> {{employee.address}}</p>
+    </div>
+
+</div>
+
+<script>
+    var app = angular.module("employeeApp", []);
+
+    app.controller("employeeController", function($scope) {
+
+        $scope.employee = {
+            skills: {}
+        };
+
+        $scope.submitted = false;
+
+        $scope.registerEmployee = function() {
+
+            if ($scope.empForm.$valid) {
+
+                $scope.submitted = true;
+
+                console.log($scope.employee);
+
+            }
+
+        };
+
+    });
+</script>
+
+</body>
+</html>
